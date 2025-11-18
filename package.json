@@ -1,0 +1,19 @@
+{
+  "name": "gameforge-api",
+  "version": "1.0.0",
+  "description": "API for the Gameforge game catalog using Express and Prisma.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.10.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "prisma": "^5.10.2"
+  }
+}

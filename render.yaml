@@ -1,0 +1,40 @@
+# backend/render.yaml
+
+services:
+  # 1. PostgreSQL Database Service
+  - type: pserv
+    name: gameforge-db
+    plan: free # Use 'standard' for production, 'free' for testing
+    databaseName: gameforge_db
+    # Environment variables for your database
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gameforge-db
+          property: connectionString
+
+  # 2. Node.js Web Service (API)
+  - type: web
+    name: gameforge-api
+    env: node
+    region: oregon # You can choose a different region, e.g., 'frankfurt'
+    plan: free # Use 'standard' for production, 'free' for testing
+    
+    # Commands to run during deployment
+    buildCommand: 'npm install'
+    startCommand: 'npm start' # This runs "node server.js" defined in package.json
+    rootDir: .
+    
+    # Environment variables for the web service
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Links the API service to the database connection string
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gameforge-db
+          property: connectionString
+      # IMPORTANT: Replace this with the final Netlify URL after deploying the frontend!
+      # For now, Render will use this placeholder, but you must update it later.
+      - key: FRONTEND_URL
+        value: 'https://your-netlify-url-here.netlify.app'

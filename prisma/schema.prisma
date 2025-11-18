@@ -1,0 +1,40 @@
+// backend/prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Defines the allowed methods for embedding a game on the frontend
+enum EmbedMethod {
+  IFRAME
+  PHASER
+  UNITY_WEBGL
+  HTML5
+}
+
+// The core model for a game entry
+model Game {
+  id          Int         @id @default(autoincrement())
+  title       String      @unique
+  description String?
+  tags        String[]    // Tags like ['Racing', '3D', 'Phaser']
+  thumbnail   String      // URL to the thumbnail image
+  
+  // Deployment Details
+  embedMethod EmbedMethod // How the frontend should display the game
+  sourceUrl   String      // Link to the game's open-source GitHub repo
+  embedUrl    String      // The path/URL where the game files are hosted (e.g., '/games/racer/index.html')
+  
+  // Licensing and Metadata
+  licenseText String      // Full text of the license (e.g., MIT, GPL)
+  isFeatured  Boolean     @default(false)
+  
+  // Standard Timestamps
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
